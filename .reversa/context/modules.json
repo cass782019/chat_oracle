@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "generated_by": "reversa-archaeologist",
+  "generated_at": "2026-06-01",
+  "doc_level": "essencial",
+  "modules": [
+    {
+      "name": "proxyclaude",
+      "path": "proxyclaude/",
+      "language": "Python",
+      "kind": "http-proxy",
+      "entry_points": ["proxyclaude/server.py", "proxyclaude/webui.py"],
+      "key_files": [
+        {"file": "proxyclaude/server.py", "role": "FastAPI app, endpoints, SSE streaming, SDK bridge"},
+        {"file": "proxyclaude/webui.py", "role": "web UI"},
+        {"file": "proxyclaude/requirements.txt", "role": "deps"}
+      ],
+      "functions": [
+        {"name": "root", "route": "GET /"},
+        {"name": "list_models", "route": "GET /v1/models"},
+        {"name": "chat_completions", "route": "POST /v1/chat/completions"},
+        {"name": "_stream_completion", "role": "SSE generator"},
+        {"name": "health", "route": "GET /health"},
+        {"name": "_resolve_cli_path", "role": "locate claude CLI (env->PATH->WinGet)"}
+      ],
+      "entities": ["ChatMessage", "ChatRequest", "Choice", "Usage", "ChatResponse"],
+      "constants": {
+        "AVAILABLE_MODELS": ["claude-opus-4-6", "claude-sonnet-4-6", "claude-haiku-4-5-20251001"],
+        "DEFAULT_MODEL": "claude-opus-4-6",
+        "PORT_env_default": 8000
+      },
+      "notable_algorithms": [
+        "F009: system_prompt via tempfile quando ha newline ou >25k chars",
+        "SDK chamado em thread isolada com asyncio.run para evitar travamento no event loop do uvicorn (Windows)"
+      ],
+      "gaps": ["Usage reporta tokens sempre 0 (nao computa consumo real)"]
+    },
+    {
+      "name": "adversarial-harness",
+      "path": "adversarial-harness/adversarial-harness/",
+      "language": "Shell",
+      "kind": "orchestrator",
+      "entry_points": ["payload/scripts/adversarial_review.sh", "install.sh"],
+      "key_files": [
+        {"file": "payload/scripts/adversarial_review.sh", "role": "Stop-hook orchestrator, gates, fan-out, watchdog"},
+        {"file": "payload/scripts/aggregate.jq", "role": "severity/consensus aggregation policy"},
+        {"file": "payload/scripts/lib/reviewer_runners.sh", "role": "reviewer runners with retry/quota/cooldown"},
+        {"file": "payload/scripts/lib/opt_in_check.sh", "role": "opt-in gate"}
+      ],
+      "reviewers": ["codex", "gemini", "deepseek", "deepseek-qa", "reversa"],
+      "entities": ["Finding", "ReviewerRan", "Verdict"],
+      "tunables": {
+        "ADV_SIZE_MIN": 10,
+        "ADV_SIZE_MAX": 2000,
+        "ADV_THROTTLE_SECS": 30,
+        "ADV_WATCHDOG_SECS": 180
+      },
+      "notable_algorithms": [
+        "Agregacao: block se qualquer finding block OU consenso (>=2) com warn/block no mesmo (file,line,category)",
+        "SOLO vs CONSENSO: block solo ainda bloqueia mas marca [ADJUDIQUE]",
+        "Fail-safe: qualquer erro de infra vira exit 0 (nunca trava o turno)",
+        "Watchdog 180s mata reviewers presos; degradacao graciosa por reviewer"
+      ],
+      "credential_resolution": ["DEEPSEEK_API_KEY (env)", "~/.claude/.adversarial.env", "~/.continue/config.yaml"],
+      "gaps": []
+    }
+  ]
+}

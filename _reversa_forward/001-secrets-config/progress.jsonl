@@ -1,0 +1,14 @@
+{"ts":"2026-06-01T00:00:00Z","action":"T001","status":"done","files":["backend/secrets_config/__init__.py","backend/tests/"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T002","status":"done","files":["backend/secrets_config/models.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T003","status":"done","files":["backend/tests/test_secrets_config.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T004","status":"done","files":["backend/secrets_config/dotenv_parser.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T005","status":"done","files":["backend/secrets_config/masking.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T006","status":"done","files":["backend/secrets_config/providers.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T007","status":"done","files":["backend/secrets_config/resolver.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T008","status":"done","files":["backend/secrets_config/__init__.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T009","status":"done","files":["backend/secrets_config/resolver.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T010","status":"done","files":["backend/secrets_config/resolver.py","backend/secrets_config/__init__.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T011","status":"done","files":["backend/secrets_config/__init__.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T012","status":"done","files":["backend/secrets_config/README.md"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T013","status":"done","files":["backend/tests/test_secrets_config.py"],"note":"6 testes, todos verdes (python -m unittest)"}
+{"ts":"2026-06-01T00:00:00Z","action":"T014","status":"done","files":["backend/tests/smoke_secrets.py"],"note":"smoke exit 0; DEEPSEEK_API_KEY ausente no .adversarial.env (degradacao graciosa comprovada), defaults ok"}

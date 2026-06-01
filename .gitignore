@@ -1,0 +1,48 @@
+# ─── Segredos (NUNCA versionar) ──────────────────────────────
+.env
+*.env
+.adversarial.env
+*.key
+*.pem
+
+# ─── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+venv/
+.venv/
+env/
+proxyclaude/venv/
+
+# ─── Banco de dados local / dados gerados ────────────────────
+*.db
+*.sqlite
+*.sqlite3
+chat_oracle.db
+
+# ─── Node / Frontend ─────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+build/
+*.tsbuildinfo
+
+# ─── Logs / runtime ──────────────────────────────────────────
+*.log
+*.pid
+proxyclaude/proxyclaude.log
+proxyclaude/proxyclaude.pid
+proxyclaude/_diag/
+
+# ─── Reversa: estado volátil (mantém specs e docs) ───────────
+.reversa/active-requirements.json
+
+# ─── OS / editores ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

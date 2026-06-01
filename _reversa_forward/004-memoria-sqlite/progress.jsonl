@@ -1,0 +1,12 @@
+{"ts":"2026-06-01T00:00:00Z","action":"T001","status":"done","files":["backend/memoria_sqlite/__init__.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T002","status":"done","files":["backend/memoria_sqlite/schema.sql"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T003","status":"done","files":["backend/memoria_sqlite/db.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T004","status":"done","files":["backend/tests/test_memoria_sqlite.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T005","status":"done","files":["backend/memoria_sqlite/repo.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T006","status":"done","files":["backend/memoria_sqlite/repo.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T007","status":"done","files":["backend/memoria_sqlite/repo.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T008","status":"done","files":["backend/memoria_sqlite/sink.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T009","status":"done","files":["backend/memoria_sqlite/__init__.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T010","status":"done","files":["backend/tests/test_memoria_sqlite.py"],"note":"e2e run_debate + SqliteSink -> carregar_debate recupera eventos/participacao/veredito"}
+{"ts":"2026-06-01T00:00:00Z","action":"T011","status":"done","files":["backend/tests/test_memoria_sqlite.py"],"note":"5 cenarios verdes; suite total 21 verdes"}
+{"ts":"2026-06-01T00:00:00Z","action":"T012","status":"done","files":["backend/memoria_sqlite/README.md"]}

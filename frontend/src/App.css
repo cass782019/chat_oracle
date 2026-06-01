@@ -1,0 +1,77 @@
+:root {
+  --bg: #0f1117;
+  --card: #1a1d27;
+  --accent: #6ea8fe;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --text: #e7e9ee;
+  --muted: #9aa0ad;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+
+.app { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.topo { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid #2a2e3a; padding-bottom: 8px; }
+.topo h1 { margin: 0; font-size: 1.4rem; }
+.modo { color: var(--accent); font-size: .85rem; border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; }
+
+.modo-tabs { display: flex; gap: 6px; margin-left: auto; }
+.modo-tabs button { background: #0d0f15; color: var(--muted); border: 1px solid #2a2e3a; border-radius: 999px; padding: 4px 12px; font-size: .82rem; cursor: pointer; }
+.modo-tabs button.ativo { color: #0b1020; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.dica-modo { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+
+.metricas { background: var(--card); border: 1px solid #2a2e3a; border-radius: 10px; padding: 14px; margin-top: 16px; }
+.metricas header { display: flex; align-items: center; justify-content: space-between; }
+.metricas h2 { margin: 0; }
+.metricas button { background: var(--accent); color: #0b1020; border: 0; border-radius: 8px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+.metricas button:disabled { opacity: .5; cursor: default; }
+.grade-metricas { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grade-metricas li { background: #0d0f15; border-radius: 8px; padding: 10px; text-align: center; }
+.grade-metricas .valor { display: block; font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.grade-metricas .rotulo { font-size: .78rem; color: var(--muted); }
+.detalhe-status { color: var(--muted); font-style: italic; }
+
+.conteudo { display: grid; grid-template-columns: 1fr 280px; gap: 16px; margin-top: 16px; }
+.coluna-principal { min-width: 0; }
+
+.pergunta-form { background: var(--card); border-radius: 10px; padding: 12px; }
+.pergunta-form textarea { width: 100%; background: #0d0f15; color: var(--text); border: 1px solid #2a2e3a; border-radius: 8px; padding: 8px; resize: vertical; }
+.vozes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0; color: var(--muted); }
+.vozes input[type="number"] { width: 56px; margin-left: 6px; }
+.pergunta-form button { background: var(--accent); color: #0b1020; border: 0; border-radius: 8px; padding: 8px 16px; font-weight: 600; cursor: pointer; }
+.pergunta-form button:disabled { opacity: .5; cursor: default; }
+
+.estado { color: var(--muted); }
+.estado.erro { color: var(--warn); }
+
+.debate { margin-top: 16px; }
+.rodada { margin-bottom: 14px; }
+.rodada h3 { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 6px; }
+.evento { background: var(--card); border-left: 3px solid #2a2e3a; border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; }
+.evento-cabecalho { font-size: .8rem; color: var(--accent); }
+.evento p { margin: 4px 0 0; white-space: pre-wrap; }
+.evento-critica { border-left-color: var(--warn); }
+.evento-juiz { border-left-color: #a78bfa; }
+.evento-ausencia { border-left-color: #ef4444; opacity: .8; }
+
+.veredito { background: var(--card); border: 1px solid var(--accent); border-radius: 10px; padding: 14px; margin-top: 16px; }
+.veredito header { display: flex; align-items: center; gap: 10px; }
+.veredito h2 { margin: 0; }
+.selo { font-size: .75rem; border-radius: 999px; padding: 2px 10px; }
+.selo.consenso { background: rgba(74,222,128,.15); color: var(--ok); }
+.selo.divergencia { background: rgba(251,191,36,.15); color: var(--warn); }
+.veredito-texto { white-space: pre-wrap; }
+.conflitos pre, .debate-salvo pre { background: #0d0f15; padding: 8px; border-radius: 6px; overflow: auto; font-size: .8rem; }
+
+.participacao { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #2a2e3a; font-size: .85rem; }
+.voz-presente { color: var(--ok); }
+.voz-ausente { color: var(--warn); }
+
+.historico { background: var(--card); border-radius: 10px; padding: 12px; height: fit-content; }
+.historico h3 { margin-top: 0; }
+.historico ul { list-style: none; padding: 0; margin: 0; }
+.historico li button { background: none; border: 0; color: var(--accent); cursor: pointer; text-align: left; padding: 4px 0; }
+.vazio, .aviso { color: var(--muted); font-size: .85rem; }
+.link-recarregar { background: none; border: 0; color: var(--accent); cursor: pointer; margin-top: 12px; }

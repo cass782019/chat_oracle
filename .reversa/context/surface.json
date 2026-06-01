@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "generated_by": "reversa-scout",
+  "generated_at": "2026-06-01",
+  "project": "chat_oracle",
+  "scope_note": "Extração do código existente (proxyclaude, adversarial-harness). Não inclui artefatos forward do Chat Oracle ainda não implementados.",
+  "languages": [
+    {"language": "Python", "files": 8, "primary": true},
+    {"language": "Shell", "files": 10, "primary": true},
+    {"language": "Markdown", "files": 9, "primary": false},
+    {"language": "Batch", "files": 2, "primary": false},
+    {"language": "PowerShell", "files": 1, "primary": false},
+    {"language": "jq", "files": 1, "primary": false}
+  ],
+  "frameworks": ["FastAPI", "uvicorn", "claude-agent-sdk", "jq"],
+  "package_managers": ["pip (requirements.txt)"],
+  "modules": [
+    {
+      "name": "proxyclaude",
+      "path": "proxyclaude/",
+      "language": "Python",
+      "kind": "http-proxy",
+      "summary": "Proxy FastAPI OpenAI-compat que roteia para o Claude Code CLI (OAuth Pro/Max) via claude-agent-sdk.",
+      "entry_points": ["proxyclaude/server.py", "proxyclaude/webui.py"]
+    },
+    {
+      "name": "adversarial-harness",
+      "path": "adversarial-harness/adversarial-harness/",
+      "language": "Shell",
+      "kind": "orchestrator",
+      "summary": "Orquestrador bash de revisão adversarial multi-agente (Codex, Gemini, DeepSeek, DeepSeek-QA) com política de severidade, opt-in e degradação graciosa.",
+      "entry_points": ["payload/scripts/adversarial_review.sh", "install.sh"]
+    }
+  ],
+  "entry_points": [
+    {"type": "http-app", "path": "proxyclaude/server.py", "detail": "uvicorn 0.0.0.0:8000"},
+    {"type": "web-ui", "path": "proxyclaude/webui.py"},
+    {"type": "stop-hook", "path": "adversarial-harness/adversarial-harness/payload/scripts/adversarial_review.sh"},
+    {"type": "installer", "path": "adversarial-harness/adversarial-harness/install.sh"}
+  ],
+  "http_endpoints": [
+    {"method": "GET", "route": "/"},
+    {"method": "GET", "route": "/health"},
+    {"method": "GET", "route": "/v1/models"},
+    {"method": "POST", "route": "/v1/chat/completions", "streaming": true}
+  ],
+  "external_integrations": [
+    {"name": "Claude.ai Pro/Max via Claude Code CLI", "type": "OAuth/subprocess", "used_by": "proxyclaude"},
+    {"name": "DeepSeek API", "type": "REST", "used_by": "adversarial-harness"},
+    {"name": "Codex CLI", "type": "subprocess", "used_by": "adversarial-harness"},
+    {"name": "Gemini CLI", "type": "subprocess", "used_by": "adversarial-harness"}
+  ],
+  "database": {"present": false, "detail": "Sem DDL/migrations/ORM. SQLite chegará no componente memoria-sqlite (forward, não implementado)."},
+  "tests": {
+    "frameworks": ["script próprio (test_proxy.py)", "bash com stubs (run_all.sh, smoke.sh)"],
+    "test_files": 3
+  },
+  "organization_suggestion": {
+    "granularity": "module",
+    "rationale": "O repositório se divide em duas pastas top-level com responsabilidades de domínio distintas (proxyclaude e adversarial-harness).",
+    "signals": [
+      {"type": "module", "evidence": ["proxyclaude/", "adversarial-harness/adversarial-harness/"]},
+      {"type": "endpoint", "evidence": ["proxyclaude/server.py"]}
+    ],
+    "features": []
+  }
+}

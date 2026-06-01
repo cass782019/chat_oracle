@@ -1,0 +1,20 @@
+{"ts":"2026-06-01T00:00:00Z","action":"T001","status":"done","files":["backend/api/__init__.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T002","status":"done","files":["backend/api/models_api.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T003","status":"done","files":["frontend/package.json","frontend/vite.config.ts","frontend/tsconfig.json","frontend/index.html","frontend/src/main.tsx"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T004","status":"done","files":["backend/tests/test_api.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T005","status":"done","files":["backend/api/sinks.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T006","status":"done","files":["backend/api/debate_service.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T007","status":"done","files":["backend/api/app.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T008","status":"done","files":["backend/tests/test_api.py"],"note":"3 testes da API verdes (TestClient + SSE)"}
+{"ts":"2026-06-01T00:00:00Z","action":"T009","status":"done","files":["frontend/src/types.ts"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T010","status":"done","files":["frontend/src/api.ts"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T011","status":"done","files":["frontend/src/hooks/useDebateSSE.ts"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T012","status":"done","files":["frontend/src/components/PerguntaForm.tsx"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T013","status":"done","files":["frontend/src/components/DebateAoVivo.tsx"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T014","status":"done","files":["frontend/src/components/Veredito.tsx"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T015","status":"done","files":["frontend/src/components/RodapeParticipacao.tsx"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T016","status":"done","files":["frontend/src/components/Historico.tsx"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T017","status":"done","files":["frontend/src/App.tsx"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T018","status":"done","files":["frontend/src/App.css"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T019","status":"done","files":["frontend/"],"note":"tsc --noEmit OK (apos vite-env.d.ts); vite build OK (38 modulos, dist gerado)"}
+{"ts":"2026-06-01T00:00:00Z","action":"T020","status":"done","files":["frontend/README.md"]}

@@ -1,0 +1,14 @@
+{"ts":"2026-06-01T00:00:00Z","action":"T001","status":"done","files":["backend/gateway_ias/__init__.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T002","status":"done","files":["backend/gateway_ias/models.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T003","status":"done","files":["backend/gateway_ias/base.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T004","status":"done","files":["backend/tests/test_gateway_ias.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T005","status":"done","files":["backend/gateway_ias/executor.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T006","status":"done","files":["backend/gateway_ias/claude_adapter.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T007","status":"done","files":["backend/gateway_ias/deepseek_adapter.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T008","status":"done","files":["backend/gateway_ias/gemini_adapter.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T009","status":"done","files":["backend/gateway_ias/codex_adapter.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T010","status":"done","files":["backend/gateway_ias/__init__.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T011","status":"done","files":["backend/gateway_ias/__init__.py","backend/gateway_ias/executor.py"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T012","status":"done","files":["backend/gateway_ias/README.md"]}
+{"ts":"2026-06-01T00:00:00Z","action":"T013","status":"done","files":["backend/tests/test_gateway_ias.py"],"note":"5 cenarios Gherkin verdes (python -m unittest), adapters mockados"}
+{"ts":"2026-06-01T00:00:00Z","action":"T014","status":"done","files":["backend/tests/smoke_gateway.py"],"note":"smoke claude com proxy offline -> timeout sem excecao; vozes CLI best-effort dependente de ambiente"}
